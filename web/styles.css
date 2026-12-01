@@ -128,9 +128,9 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
-  height: 50px;
-  padding: 0 var(--space-4);
+  gap: var(--space-2);
+  height: 48px;
+  padding: 0 var(--space-3);
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
   flex-shrink: 0;
@@ -223,17 +223,17 @@ button {
 .header-telemetry {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 6px;
   font-variant-numeric: tabular-nums lining-nums;
 }
 
 .metric-chip {
   display: flex;
   align-items: baseline;
-  gap: 6px;
+  gap: 5px;
   background: var(--color-surface-2);
   border: 1px solid var(--color-border);
-  padding: 4px 9px;
+  padding: 4px 8px;
   border-radius: var(--radius-sm);
   white-space: nowrap;
 }
@@ -758,7 +758,7 @@ button {
 
 .code-block {
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-size: 11px;
   line-height: 1.4;
   padding: 6px 8px;
   border-radius: var(--radius-sm);

@@ -646,25 +646,25 @@
       oCtx.fillStyle = '#FFFFFF';
       oCtx.fill();
 
-      // Agent floating pill
-      const tagText = isCritique
-        ? `${ag.code} · QA REWORK SPEC`
-        : `${ag.code} · ${ag.model} (v${cur.pass})`;
-      oCtx.font = '600 11.5px "JetBrains Mono", monospace';
-      const tw = oCtx.measureText(tagText).width + 12;
-      const boxX = drawX + tw + 20 > 988 ? -tw - 10 : 12;
-      const boxY = drawY < 38 ? 6 : drawY > 740 ? -26 : -22;
+      // Agent floating pill (omit when region callout labels are already shown)
+      if (!state.showRegions && !isCritique) {
+        const tagText = `${ag.code} · ${ag.model} (v${cur.pass})`;
+        oCtx.font = '600 11.5px "JetBrains Mono", monospace';
+        const tw = oCtx.measureText(tagText).width + 12;
+        const boxX = drawX + tw + 20 > 988 ? -tw - 10 : 12;
+        const boxY = drawY < 38 ? 6 : drawY > 740 ? -26 : -22;
 
-      oCtx.fillStyle = 'rgba(10, 13, 20, 0.9)';
-      oCtx.strokeStyle = ringColor;
-      oCtx.lineWidth = 1.25;
-      oCtx.beginPath();
-      oCtx.roundRect(boxX, boxY, tw, 20, 4);
-      oCtx.fill();
-      oCtx.stroke();
+        oCtx.fillStyle = 'rgba(10, 13, 20, 0.9)';
+        oCtx.strokeStyle = ringColor;
+        oCtx.lineWidth = 1.25;
+        oCtx.beginPath();
+        oCtx.roundRect(boxX, boxY, tw, 20, 4);
+        oCtx.fill();
+        oCtx.stroke();
 
-      oCtx.fillStyle = isCritique ? '#FB923C' : '#F3F1EA';
-      oCtx.fillText(tagText, boxX + 6, boxY + 14);
+        oCtx.fillStyle = '#F3F1EA';
+        oCtx.fillText(tagText, boxX + 6, boxY + 14);
+      }
       oCtx.restore();
     }
   }
