@@ -276,7 +276,8 @@ button {
 
 @media (max-width: 1620px) {
   .ref-pill,
-  .title-sub {
+  .title-sub,
+  .hide-sm {
     display: none;
   }
 }
